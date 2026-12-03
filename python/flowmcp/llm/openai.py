@@ -7,7 +7,7 @@ class OpenAIClient(LLMBase):
         try:
             from openai import OpenAI
 
-            self.client = OpenAI()
+            self.client = OpenAI(max_retries=0)
         except ImportError:
             raise ImportError("Install openai: pip install openai")
 
@@ -28,7 +28,7 @@ class OpenAIClient(LLMBase):
             from openai import AsyncOpenAI
         except ImportError:
             raise ImportError("Install openai: pip install openai")
-        client = AsyncOpenAI()
+        client = AsyncOpenAI(max_retries=0)
         try:
             response = await client.chat.completions.create(
                 model=self.model, messages=[{"role": "user", "content": prompt}]

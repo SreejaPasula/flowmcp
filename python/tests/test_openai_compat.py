@@ -14,6 +14,7 @@ def test_openai_compat_from_string_with_explicit_args():
             "openai-compat:local-model",
             base_url="http://localhost:1234/v1/",
             api_key="none",
+            max_retries=0,
         )
 
     assert isinstance(client, OpenAICompatClient)
@@ -23,6 +24,7 @@ def test_openai_compat_from_string_with_explicit_args():
     mock_openai.OpenAI.assert_called_once_with(
         base_url="http://localhost:1234/v1",
         api_key="none",
+        max_retries=0,
     )
 
 
@@ -43,6 +45,7 @@ def test_openai_compat_model_with_slash_and_default_api_key(monkeypatch):
     mock_openai.OpenAI.assert_called_once_with(
         base_url="http://localhost:8000/v1",
         api_key="none",
+        max_retries=0,
     )
 
 
@@ -60,6 +63,7 @@ def test_openai_compat_slash_syntax_and_env_fallback(monkeypatch):
     mock_openai.OpenAI.assert_called_once_with(
         base_url="http://127.0.0.1:8080/v1",
         api_key="none",
+        max_retries=0,
     )
 
 
@@ -147,6 +151,7 @@ def test_openai_compat_acomplete_and_usage():
     mock_openai.AsyncOpenAI.assert_called_once_with(
         base_url="http://localhost:1234/v1",
         api_key="none",
+        max_retries=0,
     )
     assert client.last_usage == {
         "prompt_tokens": 4,

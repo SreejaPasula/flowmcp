@@ -7,7 +7,7 @@ class AnthropicClient(LLMBase):
         try:
             import anthropic
 
-            self.client = anthropic.Anthropic()
+            self.client = anthropic.Anthropic(max_retries=0)
         except ImportError:
             raise ImportError("Install anthropic: pip install anthropic")
 
@@ -31,7 +31,7 @@ class AnthropicClient(LLMBase):
             import anthropic
         except ImportError:
             raise ImportError("Install anthropic: pip install anthropic")
-        client = anthropic.AsyncAnthropic()
+        client = anthropic.AsyncAnthropic(max_retries=0)
         try:
             message = await client.messages.create(
                 model=self.model,
